@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeksOS - Crumbs Desktop Environment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="desktop-wallpaper"></div>
+
+    <div class="crumbs-de">
+        <!-- Top Info Grid -->
+        <div class="widgets-layer">
+            <div class="widget">
+                <div class="widget-title">System Status</div>
+                <div class="widget-value">Baking...</div>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">CPU: 12% | RAM: 2.4 GB</div>
+            </div>
+            <div class="widget">
+                <div class="widget-title">System Time</div>
+                <div id="clock" class="widget-value">12:00:00</div>
+                <div id="date" style="font-size: 12px; color: var(--text-secondary); margin-top: 5px;">Wednesday, 8. April</div>
+            </div>
+        </div>
+
+        <!-- Main Workspace (Windows will appear here) -->
+        <div id="workspace">
+            <!-- Terminal Window -->
+            <div class="window" id="terminal-window" style="top: 100px; left: 100px;">
+                <div class="window-header">
+                    <div class="dot red" onclick="closeWindow('terminal-window')"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                    <div class="window-title">keks-terminal</div>
+                </div>
+                <div class="window-content" id="terminal-content">
+                    <div>[nico@keksos ~]$ neofetch</div>
+                    <div style="color: var(--accent-color); margin-top: 10px;">
+                        &nbsp;&nbsp;&nbsp;__&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KeksOS v1.0.0-beta<br>
+                        &nbsp;&nbsp;/&nbsp;&nbsp;\&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Kernel: Cookie-Linux 6.x<br>
+                        &nbsp;|&nbsp;()&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;DE: Crumbs-DE<br>
+                        &nbsp;&nbsp;\__/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Uptime: 42 mins<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Shell: bash<br>
+                    </div>
+                    <div style="margin-top: 10px;">[nico@keksos ~]$ <span class="cursor"></span></div>
+                </div>
+            </div>
+
+            <!-- Recipe Window -->
+            <div class="window" id="recipe-window" style="top: 150px; left: 400px; display: none;">
+                <div class="window-header">
+                    <div class="dot red" onclick="closeWindow('recipe-window')"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                    <div class="window-title">das-kochbuch</div>
+                </div>
+                <div class="window-content recipe-content" style="background: rgba(45, 27, 20, 0.9); color: var(--text-primary);">
+                    <h2 style="color: var(--accent-color); margin-bottom: 15px; border-bottom: 1px solid var(--accent-color); padding-bottom: 5px;">🍪 Zufälliges Keks-Rezept</h2>
+                    <div id="recipe-display">
+                        <h3>Oma's Schoko-Crossies</h3>
+                        <p><strong>Zutaten:</strong> 200g Schokolade, 100g Cornflakes, 1 Prise Liebe.</p>
+                        <p><strong>Ofen-Temperatur:</strong> 0°C (Kühlschrank-Kekse!)</p>
+                        <p><em>Zubereitung:</em> Schokolade schmelzen, Cornflakes unterheben, Häufchen formen, abkühlen lassen. Genießen!</p>
+                    </div>
+                    <button onclick="generateRecipe()" style="margin-top: 20px; padding: 10px 15px; background: var(--accent-color); color: var(--bg-color); border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Neues Rezept backen</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Notification Container -->
+        <div id="notification-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+
+
+        <!-- App Launcher Overlay -->
+        <div id="app-launcher">
+            <div class="app-item" onclick="launchApp('Terminal')">
+                <div class="app-icon-circle">📟</div>
+                <div class="app-name">Terminal</div>
+            </div>
+            <div class="app-item" onclick="launchApp('Files')">
+                <div class="app-icon-circle">📂</div>
+                <div class="app-name">The Jar</div>
+            </div>
+            <div class="app-item" onclick="launchApp('Browser')">
+                <div class="app-icon-circle">🌐</div>
+                <div class="app-name">OvenBrowser</div>
+            </div>
+            <div class="app-item" onclick="launchApp('Settings')">
+                <div class="app-icon-circle">⚙️</div>
+                <div class="app-name">Kitchen Config</div>
+            </div>
+            <div class="app-item" onclick="launchApp('Recipes')">
+                <div class="app-icon-circle">📖</div>
+                <div class="app-name">Das Kochbuch</div>
+            </div>
+        </div>
+
+        <!-- Floating Taskbar -->
+        <div class="taskbar">
+            <div class="task-icon" onclick="toggleLauncher()" title="The Jar (Launcher)">
+                🍪
+            </div>
+            <div style="width: 1px; height: 30px; background: rgba(255,255,255,0.1); margin: 0 5px;"></div>
+            <div class="task-icon active" title="Terminal">
+                📟
+            </div>
+            <div class="task-icon" title="Files">
+                📂
+            </div>
+            <div class="task-icon" onclick="launchApp('Recipes')" title="Das Kochbuch">
+                📖
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
